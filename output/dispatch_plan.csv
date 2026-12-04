@@ -1,0 +1,12 @@
+stop,order_id,customer,location,priority,arrive_min,deadline_min,late_min,status
+1,P04,Blood samples,E,URGENT,12.5,60.0,0.0,ON TIME
+2,P07,Birthday cake,F,URGENT,33.2,35.0,0.0,ON TIME
+3,P03,Laptop parcel,K,NORMAL,46.4,135.0,0.0,ON TIME
+4,P09,Clothing bag,D,LOW,68.4,150.0,0.0,ON TIME
+5,P01,Medicine pack,C,URGENT,79.6,85.0,0.0,ON TIME
+6,P02,Grocery crate,A,NORMAL,100.7,105.0,0.0,ON TIME
+7,P06,Books carton,L,LOW,115.3,175.0,0.0,ON TIME
+8,P08,Electronics,I,NORMAL,144.0,165.0,0.0,ON TIME
+9,P05,Furniture kit,J,LOW,189.6,210.0,0.0,ON TIME
+
+total_km,73.5,fuel_rs,661.5,weighted_late,0

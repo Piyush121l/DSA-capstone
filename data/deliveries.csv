@@ -1,0 +1,10 @@
+order_id,customer,location,deadline_min,service_min,weight_kg,priority
+P01,Medicine pack,C,85,4,2,1
+P02,Grocery crate,A,105,5,6,2
+P03,Laptop parcel,K,135,5,4,2
+P04,Blood samples,E,60,3,1,1
+P05,Furniture kit,J,210,10,12,3
+P06,Books carton,L,175,5,5,3
+P07,Birthday cake,F,35,4,3,1
+P08,Electronics,I,165,5,7,2
+P09,Clothing bag,D,150,5,3,3

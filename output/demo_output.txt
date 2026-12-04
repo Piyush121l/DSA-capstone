@@ -1,0 +1,205 @@
+
+======================================================================
+ 1. DELIVERY NETWORK - GHAZIABAD
+======================================================================
+Locations: 13   Roads: 21   Connected parts: 1   Depot: W
+  W  Warehouse Sahibabad   -> B(4.9), D(5.6), F(3.3), H(1.6)
+  A  Indirapuram           -> B(3.4), E(7), H(4.2), L(4)
+  B  Vaishali              -> A(3.4), C(3.7), W(4.9)
+  C  Kaushambi             -> B(3.7), D(2.6)
+  D  Vasundhara            -> C(2.6), F(6.6), K(7.1), W(5.6)
+  E  Raj Nagar             -> A(7), G(4.8), H(3.6), I(6.1)
+  F  Nehru Nagar           -> D(6.6), G(2.6), K(3.8), W(3.3)
+  G  Kavi Nagar            -> E(4.8), F(2.6), H(4.5), J(6)
+  H  Ghaziabad Station     -> A(4.2), E(3.6), G(4.5), W(1.6)
+  I  Crossings Republik    -> E(6.1), L(9.9)
+  J  Loni                  -> G(6), K(2.4)
+  K  Mohan Nagar           -> D(7.1), F(3.8), J(2.4)
+  L  Siddharth Vihar       -> A(4), I(9.9)
+
+Orders:
+  ID  Customer        Loc Priority Deadline   kg
+  P01 Medicine pack   C   URGENT         85    2
+  P02 Grocery crate   A   NORMAL        105    6
+  P03 Laptop parcel   K   NORMAL        135    4
+  P04 Blood samples   E   URGENT         60    1
+  P05 Furniture kit   J   LOW           210   12
+  P06 Books carton    L   LOW           175    5
+  P07 Birthday cake   F   URGENT         35    3
+  P08 Electronics     I   NORMAL        165    7
+  P09 Clothing bag    D   LOW           150    3
+
+======================================================================
+ 2. SHORTEST PATH (Dijkstra, heap)  W -> J
+======================================================================
+Route   : W(Warehouse Sahibabad) -> F(Nehru Nagar) -> K(Mohan Nagar) -> J(Loni)
+Distance: 9.5 km   Drive time: 23 min   Fuel cost: Rs 86
+
+======================================================================
+ 2. SHORTEST PATH (Dijkstra, heap)  C -> I
+======================================================================
+Route   : C(Kaushambi) -> D(Vasundhara) -> W(Warehouse Sahibabad) -> H(Ghaziabad Station) -> E(Raj Nagar) -> I(Crossings Republik)
+Distance: 19.5 km   Drive time: 47 min   Fuel cost: Rs 176
+
+======================================================================
+ 2. SHORTEST PATH (Dijkstra, heap)  W -> X
+======================================================================
+Error: Unknown location 'X'
+
+======================================================================
+ 3. A* vs DIJKSTRA  C -> I
+======================================================================
+Dijkstra: 19.5 km via C-D-W-H-E-I   places expanded: 13
+A*      : 19.5 km via C-D-W-H-E-I   places expanded: 11
+Same distance: True
+
+======================================================================
+ 4. SHORTEST DISTANCE FROM WAREHOUSE TO EVERY LOCATION
+======================================================================
+Loc Name                      km   min  Path
+W   Warehouse Sahibabad      0.0     0  W
+H   Ghaziabad Station        1.6     4  W-H
+F   Nehru Nagar              3.3     8  W-F
+B   Vaishali                 4.9    12  W-B
+E   Raj Nagar                5.2    12  W-H-E
+D   Vasundhara               5.6    13  W-D
+A   Indirapuram              5.8    14  W-H-A
+G   Kavi Nagar               5.9    14  W-F-G
+K   Mohan Nagar              7.1    17  W-F-K
+C   Kaushambi                8.2    20  W-D-C
+J   Loni                     9.5    23  W-F-K-J
+L   Siddharth Vihar          9.8    24  W-H-A-L
+I   Crossings Republik      11.3    27  W-H-E-I
+
+======================================================================
+ 5a. GREEDY 1 - NEAREST NEIGHBOUR
+======================================================================
+Stop Order Customer        Loc Priority Arrive   Due  Late  Status
+1    P07   Birthday cake   F   URGENT        8    35     0  ON TIME
+2    P03   Laptop parcel   K   NORMAL       21   135     0  ON TIME
+3    P05   Furniture kit   J   LOW          32   210     0  ON TIME
+4    P09   Clothing bag    D   LOW          65   150     0  ON TIME
+5    P01   Medicine pack   C   URGENT       76    85     0  ON TIME
+6    P02   Grocery crate   A   NORMAL       97   105     0  ON TIME
+7    P06   Books carton    L   LOW         111   175     0  ON TIME
+8    P08   Electronics     I   NORMAL      140   165     0  ON TIME
+9    P04   Blood samples   E   URGENT      160    60   100  LATE
+Distance 53.9 km | Time 175 min | Fuel Rs 485 | Late 1 | Weighted late 300
+Path: W -> F -> K -> J -> K -> D -> C -> B -> A -> L -> I -> E -> H -> W
+
+======================================================================
+ 5b. GREEDY 2 - EARLIEST DEADLINE FIRST
+======================================================================
+Stop Order Customer        Loc Priority Arrive   Due  Late  Status
+1    P07   Birthday cake   F   URGENT        8    35     0  ON TIME
+2    P04   Blood samples   E   URGENT       30    60     0  ON TIME
+3    P01   Medicine pack   C   URGENT       65    85     0  ON TIME
+4    P02   Grocery crate   A   NORMAL       86   105     0  ON TIME
+5    P03   Laptop parcel   K   NORMAL      122   135     0  ON TIME
+6    P09   Clothing bag    D   LOW         144   150     0  ON TIME
+7    P08   Electronics     I   NORMAL      189   165    24  LATE
+8    P06   Books carton    L   LOW         218   175    43  LATE
+9    P05   Furniture kit   J   LOW         268   210    58  LATE
+Distance 106.2 km | Time 301 min | Fuel Rs 956 | Late 3 | Weighted late 150
+Path: W -> F -> G -> E -> H -> W -> D -> C -> B -> A -> H -> W -> F -> K -> D -> W -> H -> E -> I -> L -> A -> H -> G -> J -> K -> F -> W
+
+======================================================================
+ 5c. GREEDY 3 - LEAST SLACK FIRST
+======================================================================
+Stop Order Customer        Loc Priority Arrive   Due  Late  Status
+1    P07   Birthday cake   F   URGENT        8    35     0  ON TIME
+2    P04   Blood samples   E   URGENT       30    60     0  ON TIME
+3    P01   Medicine pack   C   URGENT       65    85     0  ON TIME
+4    P02   Grocery crate   A   NORMAL       86   105     0  ON TIME
+5    P03   Laptop parcel   K   NORMAL      122   135     0  ON TIME
+6    P08   Electronics     I   NORMAL      168   165     3  LATE
+7    P09   Clothing bag    D   LOW         214   150    64  LATE
+8    P06   Books carton    L   LOW         252   175    77  LATE
+9    P05   Furniture kit   J   LOW         302   210    92  LATE
+Distance 120.2 km | Time 334 min | Fuel Rs 1082 | Late 4 | Weighted late 239
+Path: W -> F -> G -> E -> H -> W -> D -> C -> B -> A -> H -> W -> F -> K -> F -> G -> E -> I -> E -> H -> W -> D -> C -> B -> A -> L -> A -> H -> G -> J -> K -> F -> W
+
+======================================================================
+ 5d. OPTIMIZED - LOCAL SEARCH (2-opt + relocate) FROM EVERY GREEDY PLAN
+======================================================================
+Stop Order Customer        Loc Priority Arrive   Due  Late  Status
+1    P04   Blood samples   E   URGENT       12    60     0  ON TIME
+2    P07   Birthday cake   F   URGENT       33    35     0  ON TIME
+3    P03   Laptop parcel   K   NORMAL       46   135     0  ON TIME
+4    P09   Clothing bag    D   LOW          68   150     0  ON TIME
+5    P01   Medicine pack   C   URGENT       80    85     0  ON TIME
+6    P02   Grocery crate   A   NORMAL      101   105     0  ON TIME
+7    P06   Books carton    L   LOW         115   175     0  ON TIME
+8    P08   Electronics     I   NORMAL      144   165     0  ON TIME
+9    P05   Furniture kit   J   LOW         190   210     0  ON TIME
+Distance 73.5 km | Time 222 min | Fuel Rs 662 | Late 0 | Weighted late 0
+Path: W -> H -> E -> G -> F -> K -> D -> C -> B -> A -> L -> I -> E -> G -> J -> K -> F -> W
+Best start: NN plan | improvement rounds: 8 | search time: 13.3 ms
+Brute force check (9! = 362880 routes, 3.9 s): best 73.5 km, 0 late -> optimized plan is OPTIMAL
+
+SUMMARY
+Strategy                         km  Late Late min Weighted Fuel Rs  Time
+Nearest Neighbour              53.9     1      100      300     485   175
+Earliest Deadline First       106.2     3      126      150     956   301
+Least Slack First             120.2     4      236      239    1082   334
+Local search (optimized)       73.5     0        0        0     662   222
+Recommended: local search plan (extra fuel vs nearest neighbour: Rs 176, late orders 1 -> 0)
+Saved: output/route_*.png and output/strategy_compare.png
+
+======================================================================
+ 6. VEHICLE ASSIGNMENT (2 vehicles, limit 25 kg each)
+======================================================================
+Van 1: 22 kg | orders P07, P05, P01, P06 | 42.5 km | 125 min | late 0
+   path: W -> F -> K -> J -> K -> D -> C -> B -> A -> L -> A -> H -> W
+Van 2: 21 kg | orders P04, P08, P02, P09, P03 | 48.3 km | 139 min | late 0
+   path: W -> H -> E -> I -> E -> A -> B -> C -> D -> K -> F -> W
+Fleet distance: 90.8 km   Fleet fuel: Rs 817
+
+======================================================================
+ 6. VEHICLE ASSIGNMENT (0 vehicles, limit 25 kg each)
+======================================================================
+Error: Number of vehicles must be at least 1
+
+======================================================================
+ 7. DRAW SHORTEST PATH C -> J
+======================================================================
+Saved: output/path_C_J.png
+
+======================================================================
+ 9. ADD ROAD W - Z (4 km)
+======================================================================
+Error: Unknown location 'Z'
+
+======================================================================
+ 9. ADD ROAD A - E (-2 km)
+======================================================================
+Error: Distance must be positive, got -2.0
+
+======================================================================
+ 10. EXPORT DISPATCH SHEET
+======================================================================
+Saved: output/dispatch_plan.csv (9 stops)
+
+======================================================================
+ 8. BENCHMARK A: DIJKSTRA HEAP vs ARRAY
+======================================================================
+     V      E   Heap ms   Array ms  Speed-up   Mem KB   Same
+------------------------------------------------------------
+   100    200      0.07       0.16      2.4x     17.0   True
+   250    500      0.17       0.76      4.3x     26.6   True
+   500   1000      0.37       2.85      7.7x     77.9   True
+  1000   2000      0.81      10.40     12.8x    111.9   True
+  2000   4000      1.78      43.86     24.7x    317.6   True
+  4000   8000      4.25     216.06     50.9x    452.0   True
+
+======================================================================
+ 8. BENCHMARK B: A* vs DIJKSTRA (30 random queries per size)
+======================================================================
+     V  Dijkstra expanded  A* expanded   Saved  Same km
+-------------------------------------------------------
+   100                 44           22     49%     True
+   500                249          134     46%     True
+  1000                445          218     51%     True
+  2000                932          518     44%     True
+  4000               2237         1269     43%     True
+Saved: output/benchmark.png, output/astar_benchmark.png

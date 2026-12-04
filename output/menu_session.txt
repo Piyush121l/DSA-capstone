@@ -1,0 +1,121 @@
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 2
+From id: w
+To id: b
+
+======================================================================
+ 2. SHORTEST PATH (Dijkstra, heap)  W -> B
+======================================================================
+Route   : W(Warehouse Sahibabad) -> B(Vaishali)
+Distance: 4.9 km   Drive time: 12 min   Fuel cost: Rs 44
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 3
+From id: c
+To id: j
+
+======================================================================
+ 3. A* vs DIJKSTRA  C -> J
+======================================================================
+Dijkstra: 12.1 km via C-D-K-J   places expanded: 11
+A*      : 12.1 km via C-D-K-J   places expanded: 4
+Same distance: True
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 2
+From id: w
+To id: q
+
+======================================================================
+ 2. SHORTEST PATH (Dijkstra, heap)  W -> Q
+======================================================================
+Error: Unknown location 'Q'
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 6
+Vans: 3
+Limit kg per van: 25
+
+======================================================================
+ 6. VEHICLE ASSIGNMENT (3 vehicles, limit 25 kg each)
+======================================================================
+Van 1: 15 kg | orders P04, P05, P01 | 36.3 km | 104 min | late 0
+   path: W -> H -> E -> G -> J -> K -> D -> C -> D -> W
+Van 2: 14 kg | orders P07, P03, P08 | 35.7 km | 100 min | late 0
+   path: W -> F -> K -> F -> G -> E -> I -> E -> H -> W
+Van 3: 14 kg | orders P09, P02, P06 | 29.1 km | 85 min | late 0
+   path: W -> D -> C -> B -> A -> L -> A -> H -> W
+Fleet distance: 101.1 km   Fleet fuel: Rs 910
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 6
+Vans: x
+Error: please enter a valid number
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: abc
+Invalid choice, enter a number from 0 to 10
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 9
+From id: w
+To id: c
+Distance km: abc
+
+======================================================================
+ 9. ADD ROAD W - C (abc km)
+======================================================================
+Error: Distance 'abc' is not a number
+
+====== SMART DELIVERY ROUTE OPTIMIZER (GHAZIABAD) ======
+ 1. Show network and orders        6. Assign orders to vans
+ 2. Shortest path (Dijkstra)       7. Draw a shortest path
+ 3. A* vs Dijkstra                 8. Benchmarks
+ 4. Distances from warehouse       9. Add a road
+ 5. Plan routes (4 strategies)    10. Export dispatch sheet
+ 0. Exit
+Enter choice: 0
+Goodbye!
